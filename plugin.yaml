@@ -1,7 +1,7 @@
 name: advanced-kanban
 label: Advanced Kanban
 kind: standalone
-version: 1.0.0
+version: 1.0.1
 author: Catduck
 homepage: https://github.com/catduckgnaf/advanced-kanban
 description: >
@@ -10,7 +10,7 @@ description: >
   or a time into a WAIT gate card plus a follow-up card that starts by
   itself when the wait ends, with the outcome in its Parent task results.
   One tool, one dispatcher-tick hook, read-only gh, no core patch.
-requires_hermes: ">=0.23.0"
+requires_hermes: ">=0.23.5"
 provides_tools:
   - kanban_wait_then
 hooks:

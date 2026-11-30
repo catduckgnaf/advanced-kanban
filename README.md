@@ -21,6 +21,10 @@ The worker completes its own card normally. On each dispatcher tick in the gatew
 
 **Outside a worker** (chat), pass `assignee`; the follow-up depends only on the gate.
 
+**Requires** Hermes Agent 0.23.5 or newer and the `gh` CLI logged in for the gateway's user.
+
+**Disclosure:** runs `gh` (read-only: `pr view`, `run view`, `api .../check-runs` and `.../status`) from a short-lived background thread in the gateway after dispatcher ticks, at most every 2 minutes per open gate; reads and writes only Kanban cards it creates; no other network calls, no credentials handled, no telemetry.
+
 **Design limits:** uses `hermes_cli.kanban_db` (`create_task`, `get_task`, `complete_task`) and `kanban_db_connect.connect` directly; `hermes plugins validate` flags those as private imports. If an update breaks them, the tool returns an error, or gates stay open until archived. No core patch, no GitHub writes, no network besides `gh`.
 
 ## Install
