@@ -314,7 +314,7 @@ def _process_board(board: Optional[str]) -> None:
                 outcome = _check(spec)
             except Exception as exc:
                 outcome = None
-                log.debug("advanced-kanban: %s check failed: %s", gid, exc)
+                log.debug("%s check failed: %s", gid, exc)
                 if now >= spec.get("deadline", now):
                     outcome = f"TIMED OUT waiting for {_describe(spec)}; last check failed: {exc}"
             if outcome is None and now >= spec.get("deadline", now) and spec.get("kind") != "time":
@@ -326,9 +326,9 @@ def _process_board(board: Optional[str]) -> None:
                 if kb.complete_task(conn, gid, result=outcome, summary=outcome,
                                     metadata={"kanban_waits": spec}):
                     _last_gate_poll.pop(gid, None)
-                    log.info("advanced-kanban: closed %s: %s", gid, outcome.splitlines()[0])
+                    log.info("closed %s: %s", gid, outcome.splitlines()[0])
             except Exception as exc:
-                log.warning("advanced-kanban: could not close %s: %s", gid, exc)
+                log.warning("could not close %s: %s", gid, exc)
     finally:
         conn.close()
 
@@ -347,7 +347,7 @@ def _on_tick(board: Optional[str] = None, dry_run: bool = False, **_: Any) -> No
         try:
             _process_board(board)
         except Exception as exc:
-            log.warning("advanced-kanban: board %s pass failed: %s", slug, exc)
+            log.warning("board %s pass failed: %s", slug, exc)
         finally:
             with _lock:
                 _busy.discard(slug)
