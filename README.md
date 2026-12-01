@@ -1,5 +1,7 @@
 # Advanced Kanban
 
+> **Moved.** Advanced Kanban now lives in [catduckgnaf/hermes-advanced-plugins](https://github.com/catduckgnaf/hermes-advanced-plugins/tree/main/advanced-kanban), next to Advanced Clarify and Advanced Skill Review. Install with `hermes plugins install advanced-kanban` or from that repo. This repo is archived; v1.0.2 stays here for existing installs.
+
 Simple on purpose: one tool, one hook, and it does one thing well. Waits become dependencies, so no Kanban card ever parks or needs waking.
 
 A worker that must wait on CI, a PR review, a merge or a time calls `kanban_wait_then`. That creates:
